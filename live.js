@@ -289,7 +289,7 @@ function begin() {                  // tijdens het spelen: opnieuw opbouwen vana
   run = { step: 0, nextT: t, t0: t, bars: [], times: [], build: null, hak: null }; strip = run.bars; state = 'speelt'; $('klaar').hidden = true; $('band').pause();
   do1('begin'); applyAll(0); recStart(t); INST.impact(master, t, .5); flash(t, 1);
 }
-let fresh = null; const snap = () => JSON.stringify(shapes, (k, v) => ['x', 'y', 'n', 'hl', 'spot', 'hz', 'skip', 'since', 'tune', 'mijn', 'eigen', 'v', 'gate', 'out'].includes(k) ? undefined : v), dirty = () => state !== 'stil' || snap() !== (fresh = fresh || snap()) || T.raw !== .5 || T.bpm !== DIRS[EERST].bpm;
+let fresh = null; const snap = () => JSON.stringify(shapes, (k, v) => ['x', 'y', 'n', 'hl', 'spot', 'hz', 'skip', 'since', 'tune', 'mijn', 'eigen', 'v', 'gate', 'out', 'duo'].includes(k) ? undefined : v), dirty = () => state !== 'stil' || snap() !== (fresh = fresh || snap()) || T.raw !== .5 || T.bpm !== DIRS[EERST].bpm;
 function restart() {                 // terug naar een schone machine; wat je al had gejamd blijft bewaard als laatste opname
   if (run) {
     const t = now(); endBuild(t, false); for (const k of ['drum', 'music', 'rev', 'dly']) { const x = master[k].gain; x.cancelScheduledValues(t); x.setTargetAtTime(0, t, .04); }
